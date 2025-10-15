@@ -51,6 +51,9 @@ footer a {
   color: var(--primary-color);
   text-decoration: none;
 }
+footer span.green {
+  color: var(--success-color);
+}
 
 /* Main Layout */
 main {
