@@ -1,0 +1,195 @@
+/* Base Styles & Dark Theme */
+:root {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --primary-color: #00bcd4; /* Journal Highlight/Line Color */
+  --secondary-color: #1f1f1f; /* Card background */
+  --hover-color: #00838f;
+  --success-color: #4caf50; /* Achievement Highlight */
+  --line-thickness: 3px;
+  --glow-color: #00e0ff; /* Brighter color for the animated glow */
+  --achievement-glow-color: #69f0ae; /* Brighter green for achievement glow */
+  --dot-size: 10px;
+}
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Header & Footer (Unchanged) */
+header {
+  background-color: var(--secondary-color);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+header h1 {
+  color: var(--primary-color);
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8em;
+  color: #999;
+}
+footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* Main Layout */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.timeline-header {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 10px;
+}
+
+.timeline-wrapper {
+  position: relative;
+  padding-top: 20px;
+  padding-left: 20px; /* Space for the line on mobile/left of blocks on desktop */
+}
+
+/* SVG container for the line and animated glow */
+.timeline-svg {
+  position: absolute;
+  top: 0;
+  /* Center the line in the wrapper */
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The static SVG path (straight vertical line) */
+#timeline-path {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: var(--line-thickness);
+}
+
+/* The animated glowing element */
+#flow-dot {
+  fill: var(--glow-color);
+  filter: drop-shadow(0 0 5px var(--glow-color))
+    drop-shadow(0 0 10px var(--glow-color));
+  transition: fill 0.5s ease-in-out, filter 0.5s ease-in-out;
+}
+
+/* Container for the actual timeline entries */
+.timeline-container {
+  position: relative;
+  padding: 20px 0;
+  z-index: 2;
+}
+
+/* Timeline Entry Blocks */
+.timeline-entry {
+  background-color: var(--secondary-color);
+  padding: 20px;
+  margin-bottom: 40px;
+  width: 45%;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Alternating layout for blocks (Desktop View) */
+.timeline-entry:nth-child(even) {
+  /* Right-aligned blocks */
+  margin-left: 55%; /* Push to the right, leaving 55% for margin and the line */
+  border-left: 5px solid var(--primary-color);
+  border-right: none;
+}
+.timeline-entry:nth-child(odd) {
+  /* Left-aligned blocks */
+  margin-right: 55%; /* Push to the left */
+  border-right: 5px solid var(--primary-color);
+  border-left: none;
+}
+
+/* Hover Effect (Unchanged) */
+.timeline-entry:hover {
+  background-color: #2a2a2a;
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+  cursor: default;
+}
+
+/* Achievement Overrides (Unchanged) */
+.achievement-entry {
+  border-color: var(--success-color) !important;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+.achievement-entry:hover {
+  box-shadow: 0 10px 20px rgba(76, 175, 80, 0.6);
+}
+
+.achievement-entry .entry-title {
+  color: var(--success-color);
+}
+
+.journal-entry .entry-title {
+  color: var(--primary-color);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.entry-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  line-height: 1.2;
+  flex-grow: 1;
+}
+
+.entry-date {
+  font-size: 0.9em;
+  color: #999;
+  flex-shrink: 0;
+  margin-left: 15px;
+}
+
+/* Responsive adjustments: Stack all on the left for small screens */
+@media (max-width: 768px) {
+  .timeline-entry {
+    width: 95%;
+    margin: 0 0 40px 0;
+    border-left: 5px solid var(--primary-color) !important;
+    border-right: none !important;
+  }
+  .timeline-entry:nth-child(even) {
+    margin-left: 0;
+  }
+  .timeline-svg {
+    left: 20px; /* Aligns SVG line to the left border of the blocks */
+    transform: translateX(0);
+  }
+}
